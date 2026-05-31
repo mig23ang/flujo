@@ -1,0 +1,11 @@
+<div style="padding: 20px; text-align: center; font-family: sans-serif;">
+  <h2>Simulador FUA</h2>
+  <p>Ingrese el código para iniciar el flujo:</p>
+  <input 
+      type="text" 
+      [(ngModel)]="codigo" 
+      (keyup.enter)="enviarCodigo()" 
+      placeholder="Ej: ABC987" 
+      style="padding: 10px; margin-right: 10px;" />
+  <button (click)="enviarCodigo()" style="padding: 10px 15px;">Autorizar e Iniciar</button>
+</div>

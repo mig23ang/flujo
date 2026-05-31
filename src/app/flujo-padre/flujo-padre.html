@@ -1,6 +1,10 @@
 <div>
   <h2>Componente Padre</h2>
+  <button (click)="abrirFua()" style="background-color: lightblue; border: 1px solid blue; padding: 5px 10px; margin-right: 5px;">
+    Iniciar FUA
+  </button>
   <button (click)="siguiente()">Siguiente</button>
   <button (click)="cancelar()">Cancelar</button>
+  <hr />
   <button>Estado: {{ estadoBoton() }}</button>
 </div>
