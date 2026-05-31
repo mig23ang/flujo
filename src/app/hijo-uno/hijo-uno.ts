@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { Router } from '@angular/router';
 import { FlujoStateService } from '../services/flujo-state.service';
 
@@ -11,15 +11,27 @@ import { FlujoStateService } from '../services/flujo-state.service';
 })
 export class HijoUnoComponent {
 
+  private isNavigating = false;
+
   constructor(private router: Router, private flujoState: FlujoStateService) { }
 
+  // Detecta si cierran exactamente esta pestaña de repente
+  @HostListener('window:beforeunload', ['$event'])
+  onWindowClose(event: any): void {
+    if (!this.isNavigating) {
+      this.flujoState.actualizarEstado('Usuario cerró ventana en: Hijo 1');
+    }
+  }
+
   siguiente() {
-    this.flujoState.actualizarEstado('Hijo 2');
-    this.router.navigate(['/flujo/hijo-dos']);
+    this.isNavigating = true;
+    this.flujoState.actualizarEstado('En Componente Hijo 2');
+    this.router.navigate(['/hijo-dos']);
   }
 
   cancelar() {
-    this.flujoState.actualizarEstado('Flujo abandonado');
-    this.router.navigate(['/']);
+    this.isNavigating = true;
+    this.flujoState.abandonarFlujo();
+    window.close(); // Cierra la pestaña hija autómaticamente
   }
 }
